@@ -1,0 +1,24 @@
+services:
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: pvtvault-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pvuser
+      POSTGRES_PASSWORD: pvpass
+      POSTGRES_DB: privatevault
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: pvtvault-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
